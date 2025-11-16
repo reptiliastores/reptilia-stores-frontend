@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reptilia — Marketplace</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://js.stripe.com/v3/"></script>
+  <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&currency=USD"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="left">
+      <img src="logo.png" alt="Reptilia" class="logo" />
+      <h1 class="brand">Reptilia</h1>
+    </div>
+
+    <div class="middle">
+      <input id="searchInput" class="search" placeholder="Search reptiles, morphs, categories..." />
+      <select id="categoryFilter" class="select"><option>All</option></select>
+      <input id="priceRange" class="range" type="range" min="0" max="1000" value="1000" />
+      <span id="priceValue" class="priceValue">$1000</span>
+    </div>
+
+    <div class="right">
+      <button id="loginBtn" class="btn ghost">Login / Sign up</button>
+      <button id="adminBtn" class="btn ghost hidden">Admin</button>
+      <button id="cartBtn" class="btn primary">Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <aside class="filters card">
+      <h3>Filters</h3>
+      <label>Category</label>
+      <select id="sideCategory" class="select"><option>All</option></select>
+      <label>Max price <span id="sidePriceVal">$1000</span></label>
+      <input id="sidePrice" type="range" min="0" max="1000" value="1000" />
+      <button id="resetFilters" class="btn">Reset</button>
+    </aside>
+
+    <section class="products" id="productGrid" aria-live="polite"></section>
+  </main>
+
+  <aside id="cartPanel" class="panel hidden" aria-hidden="true">
+    <div class="panelHeader">
+      <button id="cartBack" class="backBtn">←</button>
+      <h3>Your cart</h3>
+      <button id="closeCart" class="btn ghost">X</button>
+    </div>
+    <div id="cartItems" class="cartItems"></div>
+    <div class="cartFooter">
+      <div>Total: $<span id="cartTotal">0</span></div>
+      <div class="cartActions">
+        <button id="checkoutBtn" class="btn primary">Checkout</button>
+        <button id="clearCart" class="btn">Clear</button>
+      </div>
+    </div>
+
+    <div id="paymentArea" class="paymentArea hidden">
+      <div class="paymentChoice">
+        <button id="payWithCardBtn" class="btn">Pay with Card</button>
+        <button id="payWithPaypalBtn" class="btn">Pay with PayPal</button>
+      </div>
+      <div id="stripeCheckout" class="stripe-area hidden"><div id="card-element"></div><div id="card-errors" class="muted"></div><button id="stripePayBtn" class="btn primary">Pay with Card</button></div>
+      <div id="paypal-button-container" style="margin-top:12px; display:none;"></div>
+    </div>
+  </aside>
+
+  <div id="authModal" class="modal hidden" aria-hidden="true">
+    <div class="modalCard">
+      <button id="closeAuth" class="closeBtn">×</button>
+      <h2 id="authTitle">Login</h2>
+      <form id="authForm">
+        <input id="username" placeholder="Username or email" required />
+        <input id="password" placeholder="Password" type="password" required />
+        <input id="adminCode" placeholder="Admin invite code (optional)" />
+        <div class="row">
+          <button id="authSubmit" class="btn primary" type="submit">Login</button>
+          <button id="switchAuth" class="btn ghost" type="button">Switch to Sign up</button>
+        </div>
+        <div id="authMsg" class="muted"></div>
+      </form>
+    </div>
+  </div>
+
+  <aside id="adminPanel" class="panel adminPanel hidden" aria-hidden="true">
+    <div class="panelHeader">
+      <h3>Admin</h3>
+      <button id="closeAdmin" class="btn ghost">Close</button>
+    </div>
+    <div class="adminBody">
+      <h4>Add product</h4>
+      <form id="addProductForm">
+        <input id="pName" placeholder="Name" required />
+        <input id="pCategory" placeholder="Category" required />
+        <input id="pPrice" placeholder="Price" type="number" required />
+        <input id="pImage" placeholder="Image URL" required />
+        <button class="btn primary" type="submit">Add</button>
+      </form>
+      <h4>Existing products</h4>
+      <div id="adminProducts"></div>
+    </div>
+  </aside>
+
+  <footer class="footer">© 2025 Reptilia</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
